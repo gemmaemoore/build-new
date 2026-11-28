@@ -96,6 +96,26 @@ export default function RoutinesIndex() {
           actions={<Button onClick={() => open(null)}>New routine</Button>}
         />
 
+        {routines.length === 0 && templates.some((t) => !t.added) && (
+          <section className="mt-8" aria-label="Ready-made routines">
+            <h2>Ready-made routines</h2>
+            <p className="caption mt-1">One click adds a starter you can edit any time.</p>
+            <ul className="mt-4 grid list-none gap-3 p-0 sm:grid-cols-2">
+              {templates.filter((t) => !t.added).map((t) => (
+                <li key={t.key} className="flex items-center gap-3 rounded-xl border border-hairline bg-surface p-4">
+                  <div className="flex-1">
+                    <h3 className="heading-sm">{t.name}</h3>
+                    <p className="caption">{t.blurb}</p>
+                  </div>
+                  <Button size="sm" variant="secondary" aria-label={`Add ${t.name}`} onClick={() => router.post(`/routines/template/${t.key}`, {}, { preserveScroll: true })}>
+                    Add
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <section className="mt-8" aria-label="Today's routines">
           <h2>Today</h2>
           {today.length === 0 ? (
@@ -131,7 +151,7 @@ export default function RoutinesIndex() {
           </section>
         )}
 
-        {templates.some((t) => !t.added) && (
+        {routines.length > 0 && templates.some((t) => !t.added) && (
           <section className="mt-12" aria-label="Ready-made routines">
             <h2>Ready-made routines</h2>
             <p className="caption mt-1">One click adds a starter you can edit any time.</p>

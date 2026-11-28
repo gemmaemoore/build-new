@@ -1,6 +1,8 @@
-import { Head, usePage } from "@inertiajs/react"
+import { Head, Link, usePage } from "@inertiajs/react"
 import { AppShell } from "@/components/AppShell"
 import { PageHeader } from "@/components/PageHeader"
+import { Button } from "@/components/ui/button"
+import { EmptyState } from "@/components/ui/empty-state"
 
 import type { PageProps } from "@/types/inertia"
 
@@ -41,6 +43,7 @@ export default function InsightsPage() {
   const { props } = usePage<PageProps<{ insights: Insights }>>()
   const { this_week: w, last_week: prev, weeks, message } = props.insights
   const max = Math.max(1, ...weeks.map((x) => x.quests))
+  const nothingYet = w.quests === 0 && weeks.every((x) => x.quests === 0)
 
   return (
     <>
@@ -54,41 +57,54 @@ export default function InsightsPage() {
 
         <p className="mt-6 text-lg">{message}</p>
 
-        <section className="mt-8" aria-label="This week">
-          <h2>This week</h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <Stat label="Quests finished" value={w.quests} hint={prev.quests > 0 ? `${prev.quests} last week` : undefined} />
-            <Stat label="Days active" value={`${w.active_days} of 7`} />
-            <Stat label="XP earned" value={w.xp} />
-            <Stat label="Quick wins" value={w.quick_wins} hint="Quests of 5 minutes or less" />
-            <Stat label="To-dos ticked" value={w.todos_done} />
-            <Stat label="Boss stages cleared" value={w.boss_stages} />
-          </div>
-          <ul className="mt-4 space-y-1">
-            {w.top_room && <li>Most of your effort went into the <strong>{w.top_room}</strong>.</li>}
-            {w.busiest_day && <li>Your busiest day was <strong>{w.busiest_day}</strong>.</li>}
-          </ul>
-        </section>
+        {nothingYet ? (
+          <EmptyState
+            className="mt-8"
+            monster="dust_bunny_horde"
+            title="A blank page"
+            action={<Button asChild><Link href="/">Back to Today</Link></Button>}
+          >
+            Your week will fill in here after your first quest. Nothing to catch up on.
+          </EmptyState>
+        ) : (
+          <>
+          <section className="mt-8" aria-label="This week">
+            <h2>This week</h2>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <Stat label="Quests finished" value={w.quests} hint={prev.quests > 0 ? `${prev.quests} last week` : undefined} />
+              <Stat label="Days active" value={`${w.active_days} of 7`} />
+              <Stat label="XP earned" value={w.xp} />
+              <Stat label="Quick wins" value={w.quick_wins} hint="Quests of 5 minutes or less" />
+              <Stat label="To-dos ticked" value={w.todos_done} />
+              <Stat label="Boss stages cleared" value={w.boss_stages} />
+            </div>
+            <ul className="mt-4 space-y-1">
+              {w.top_room && <li>Most of your effort went into the <strong>{w.top_room}</strong>.</li>}
+              {w.busiest_day && <li>Your busiest day was <strong>{w.busiest_day}</strong>.</li>}
+            </ul>
+          </section>
 
-        <section className="mt-10" aria-label="Last four weeks">
-          <h2>Last four weeks</h2>
-          <ul className="mt-4 flex list-none items-end gap-4 p-0" aria-label="Quests finished each week">
-            {weeks.map((x) => (
-              <li key={x.label} className="flex flex-1 flex-col items-center gap-2">
-                <div className="flex h-32 w-full items-end rounded-lg bg-surface p-1">
-                  <div
-                    className="w-full rounded-md bg-accent-strong"
-                    style={{ height: `${Math.max(4, Math.round((x.quests / max) * 100))}%` }}
-                    role="img"
-                    aria-label={`${x.label}: ${x.quests} ${x.quests === 1 ? "quest" : "quests"}, ${x.active_days} active ${x.active_days === 1 ? "day" : "days"}`}
-                  />
-                </div>
-                <p className="text-sm font-semibold text-ink-display">{x.quests}</p>
-                <p className="caption">{x.label}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
+          <section className="mt-10" aria-label="Last four weeks">
+            <h2>Last four weeks</h2>
+            <ul className="mt-4 flex list-none items-end gap-4 p-0" aria-label="Quests finished each week">
+              {weeks.map((x) => (
+                <li key={x.label} className="flex flex-1 flex-col items-center gap-2">
+                  <div className="flex h-32 w-full items-end rounded-lg bg-surface p-1">
+                    <div
+                      className="w-full rounded-md bg-accent-strong"
+                      style={{ height: `${Math.max(4, Math.round((x.quests / max) * 100))}%` }}
+                      role="img"
+                      aria-label={`${x.label}: ${x.quests} ${x.quests === 1 ? "quest" : "quests"}, ${x.active_days} active ${x.active_days === 1 ? "day" : "days"}`}
+                    />
+                  </div>
+                  <p className="text-sm font-semibold text-ink-display">{x.quests}</p>
+                  <p className="caption">{x.label}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+          </>
+        )}
       </AppShell>
     </>
   )

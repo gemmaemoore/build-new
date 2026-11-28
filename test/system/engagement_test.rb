@@ -74,8 +74,7 @@ class EngagementTest < ApplicationSystemTestCase
     assert_text "Undiscovered monster", count: 8
 
     visit insights_path
-    assert_text "Last four weeks"
-    assert_selector "[aria-label='Quests finished each week']"
+    assert_text "A blank page"
 
     visit achievements_path
     assert_text "Next to earn"

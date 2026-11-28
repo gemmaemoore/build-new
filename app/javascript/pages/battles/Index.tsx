@@ -102,10 +102,6 @@ export default function BattlesIndex() {
           actions={<Button asChild><Link href="/battles/new">New boss battle</Link></Button>}
         />
 
-        <div className="mt-6 max-w-xl">
-          <RewardsPanel rewards={props.rewards} />
-        </div>
-
         <section className="mt-8" aria-label="Active battles">
           <h2>In progress</h2>
           {active.length === 0 ? (
@@ -132,6 +128,10 @@ export default function BattlesIndex() {
             </ul>
           </section>
         )}
+
+        <div className="mt-10 max-w-xl">
+          <RewardsPanel rewards={props.rewards} />
+        </div>
       </AppShell>
     </>
   )

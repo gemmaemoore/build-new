@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module Habits
-  # Warm, context-aware copy. Picked deterministically (by record id), not by
-  # chance, so there is no "variable reward" slot-machine effect.
+  # Warm, context-aware copy. Victory lines are picked by record id so a given
+  # win always reads the same; the random bonus lives in Game::Surprise.
   module Messages
     QUIPS = {
       "laundry_troll" => [ "The Laundry Troll drops a sock and flees!", "Mountains of washing, conquered one load at a time." ],

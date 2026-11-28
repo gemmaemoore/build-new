@@ -47,6 +47,7 @@ export function FocusMode({
     router.post(path, {}, { preserveScroll: true, onSuccess })
 
   const [started, setStarted] = React.useState<number | null>(null)
+  const primaryRef = React.useRef<HTMLButtonElement>(null)
   const [steps, setSteps] = React.useState<string[]>(target.steps)
   const [ticked, setTicked] = React.useState<number[]>([])
   const [loadingSteps, setLoadingSteps] = React.useState(false)
@@ -84,7 +85,14 @@ export function FocusMode({
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent size="md">
+      <DialogContent
+        size="md"
+        onOpenAutoFocus={(e) => {
+          // Land on the main action, not the first button in the box.
+          e.preventDefault()
+          primaryRef.current?.focus()
+        }}
+      >
         <DialogHeader>
           <div className="flex items-center gap-3">
             {target.monster_key && <MonsterArt monster={target.monster_key} className="h-16 w-16" />}
@@ -136,7 +144,7 @@ export function FocusMode({
             <>
               <p>Not feeling it? Just start. Two minutes is enough, and starting counts.</p>
               <div className="flex flex-wrap gap-2">
-                <Button onClick={() => begin("two")}>Just 2 minutes</Button>
+                <Button ref={primaryRef} onClick={() => begin("two")}>Just 2 minutes</Button>
                 <Button variant="secondary" onClick={() => begin("free")}>Start timer</Button>
               </div>
             </>

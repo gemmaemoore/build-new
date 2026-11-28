@@ -250,8 +250,9 @@ export default function Settings() {
             <li><strong>Plan when, not just what.</strong> Choosing a moment ("after dinner") makes it far more likely you'll start.</li>
             <li><strong>Starting counts.</strong> The 2-minute button earns a little XP, and stopping early is fine.</li>
             <li><strong>Flexible weeks.</strong> The week ring aims for 4 active days. A quiet day never resets anything.</li>
-            <li><strong>Milestones, not chance.</strong> Badges unlock at fixed targets and are never taken away.</li>
-            <li><strong>Never:</strong> streaks that reset, countdown timers, random prizes, or guilt messages.</li>
+            <li><strong>Milestones are fixed.</strong> Badges unlock at set targets and are never taken away.</li>
+            <li><strong>Happy surprises.</strong> Now and then the bird finds a bonus after a win (coins, XP, even a cottage treat), and there's a lucky button each day. They're always extra, never a way to lose anything.</li>
+            <li><strong>Never:</strong> streaks that reset, pressure countdowns, taking away what you've earned, or guilt messages.</li>
           </ul>
           <p className="mt-3">
             See your <Link href="/achievements">badges</Link> any time.

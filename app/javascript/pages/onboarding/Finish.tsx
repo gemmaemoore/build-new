@@ -33,7 +33,7 @@ export default function Finish() {
       <WizardShell
         wizard={wizard}
         title="Almost there!"
-        description={`You've chosen ${summary.chores} ${summary.chores === 1 ? "chore" : "chores"}. We'll spread them out so your first days stay light.`}
+        description={`You've chosen ${summary.chores} ${summary.chores === 1 ? "chore" : "chores"}. They're all ready from today, and Today shows just one at a time.`}
         footer={
           <Button
             size="lg"

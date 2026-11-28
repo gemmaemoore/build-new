@@ -36,7 +36,7 @@ export default function Achievements() {
       <AppShell>
         <PageHeader
           title="Badges"
-          description={`${earned_count} of ${badges.length} earned. Milestones only: no timers, no chance, nothing you can lose.`}
+          description={`${earned_count} of ${badges.length} earned. Milestones you earn by doing, never by luck. Nothing you can lose.`}
         />
 
         <section className="mt-8" aria-label="Earned badges">
