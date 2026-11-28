@@ -12,6 +12,8 @@ class User < ApplicationRecord
   has_many :todos, dependent: :destroy
   has_many :boss_battles, dependent: :destroy
   has_many :push_subscriptions, dependent: :destroy
+  has_many :rewards, -> { order(:cost, :id) }, dependent: :destroy
+  has_many :reward_redemptions, dependent: :destroy
   has_many :household_members, -> { order(:position, :id) }, dependent: :destroy
   has_many :daily_intentions, dependent: :destroy
   has_many :user_achievements, dependent: :destroy

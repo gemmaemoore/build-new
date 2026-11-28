@@ -38,11 +38,12 @@ type TodayProps = {
   lucky: { opened: boolean; coins: number | null; xp: number | null }
   combo: { title: string; monster_key: string; task_ids: number[]; chores: string[]; minutes: number; bonus_xp: number; bonus_coins: number } | null
   done_today: { count: number; minutes: number; items: string[] }
+  next_reward: { title: string; cost: number; coins_needed: number } | null
 }
 
 export default function Today() {
   const { props } = usePage<PageProps<TodayProps>>()
-  const { greeting, prompt, one_thing, week, today, identity, anchors, default_anchor, treat, achievements, sanctuary, todos, todo_open_count, boss, challenges, lucky, combo, done_today } = props
+  const { greeting, prompt, one_thing, week, today, identity, anchors, default_anchor, treat, achievements, sanctuary, todos, todo_open_count, boss, challenges, lucky, combo, done_today, next_reward } = props
   const [newTodo, setNewTodo] = useState("")
   const [excluded, setExcluded] = useState<number[]>([])
   const [focus, setFocus] = useState<FocusTarget | null>(null)
@@ -128,6 +129,14 @@ export default function Today() {
             <Button size="sm" onClick={() => router.post("/lucky_button", {}, { preserveScroll: true })}>Open it</Button>
           )}
         </section>
+
+        {next_reward && (
+          <p className="mt-4 max-w-xl">
+            🎁 Next real reward: <strong>{next_reward.title}</strong>
+            {next_reward.coins_needed > 0 ? ` (${next_reward.coins_needed} coins to go). ` : ". You can have it now! "}
+            <Link href="/rewards">See rewards</Link>
+          </p>
+        )}
 
         {sanctuary.teaser && (
           <p className="mt-4 max-w-xl">

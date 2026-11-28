@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_28_140000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_28_150000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -131,6 +131,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_140000) do
     t.index ["user_id"], name: "index_push_subscriptions_on_user_id"
   end
 
+  create_table "reward_redemptions", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "reward_id"
+    t.bigint "member_id"
+    t.string "title", null: false
+    t.string "note"
+    t.integer "cost", null: false
+    t.datetime "redeemed_at", null: false
+    t.datetime "given_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["member_id"], name: "index_reward_redemptions_on_member_id"
+    t.index ["reward_id"], name: "index_reward_redemptions_on_reward_id"
+    t.index ["user_id", "redeemed_at"], name: "index_reward_redemptions_on_user_id_and_redeemed_at"
+    t.index ["user_id"], name: "index_reward_redemptions_on_user_id"
+  end
+
   create_table "reward_transactions", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "completion_id"
@@ -147,6 +164,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_140000) do
     t.index ["user_id", "reference"], name: "index_reward_transactions_once_per_purchase", unique: true, where: "((kind)::text = 'purchase'::text)"
     t.index ["user_id", "reference"], name: "index_reward_transactions_once_per_routine_day", unique: true, where: "((kind)::text = 'routine_bonus'::text)"
     t.index ["user_id"], name: "index_reward_transactions_on_user_id"
+  end
+
+  create_table "rewards", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "title", null: false
+    t.integer "cost", null: false
+    t.string "note"
+    t.string "category", default: "treat", null: false
+    t.bigint "member_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["member_id"], name: "index_rewards_on_member_id"
+    t.index ["user_id"], name: "index_rewards_on_user_id"
   end
 
   create_table "routine_step_completions", force: :cascade do |t|
@@ -421,8 +451,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_140000) do
   add_foreign_key "owned_decorations", "users"
   add_foreign_key "player_progresses", "users"
   add_foreign_key "push_subscriptions", "users"
+  add_foreign_key "reward_redemptions", "household_members", column: "member_id", on_delete: :nullify
+  add_foreign_key "reward_redemptions", "rewards", on_delete: :nullify
+  add_foreign_key "reward_redemptions", "users"
   add_foreign_key "reward_transactions", "completions"
   add_foreign_key "reward_transactions", "users"
+  add_foreign_key "rewards", "household_members", column: "member_id", on_delete: :nullify
+  add_foreign_key "rewards", "users"
   add_foreign_key "routine_step_completions", "routine_steps"
   add_foreign_key "routine_steps", "routines"
   add_foreign_key "routine_steps", "tasks", on_delete: :nullify

@@ -1,0 +1,32 @@
+# Ideas for real-world rewards. Prices are coins; the player can change
+# everything before adding one. Roughly: a quest earns 8 to 25 coins, a good
+# day 50 to 100, so "small" treats sit around a day's effort and "big" ones
+# are a week or more. `note` is free text such as the money amount, so any
+# currency works.
+categories:
+  - key: treat
+    label: Sweet treats
+    items:
+      - { title: A sweet treat, cost: 30 }
+      - { title: Coffee and cake out, cost: 80 }
+      - { title: Favourite takeaway, cost: 250 }
+  - key: pamper
+    label: Pamper
+    items:
+      - { title: A long bath, cost: 60 }
+      - { title: Pamper evening, cost: 150 }
+      - { title: A facial, cost: 300 }
+      - { title: Nap with no guilt, cost: 50 }
+  - key: fun
+    label: Fun
+    items:
+      - { title: Movie night, cost: 100 }
+      - { title: An hour with a good book, cost: 40 }
+      - { title: A day out, cost: 400 }
+  - key: kids
+    label: For the kids
+    items:
+      - { title: Pocket money, cost: 50, note: "£1" }
+      - { title: Pick tonight's dinner, cost: 60 }
+      - { title: Stay up 30 minutes later, cost: 40 }
+      - { title: A trip to the park with a treat, cost: 120 }

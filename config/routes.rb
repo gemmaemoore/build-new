@@ -55,6 +55,12 @@ Rails.application.routes.draw do
   post "welcome/finish", to: "onboarding#complete", defaults: { mode: "setup" }
   post "welcome/skip",   to: "onboarding#skip",     defaults: { mode: "setup" }, as: :skip_welcome
 
+  resources :rewards, only: %i[ index create update destroy ] do
+    member { post :redeem }
+  end
+  resources :reward_redemptions, only: [] do
+    member { post :give }
+  end
   resources :household_members, only: %i[ create destroy ]
   post "routines/template/:key", to: "routines#from_template", as: :routine_template
   resources :routines, only: %i[ index create update destroy ] do

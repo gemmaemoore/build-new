@@ -3,6 +3,7 @@ import { Link, router, usePage } from "@inertiajs/react"
 import {
   ChevronsLeft,
   ChevronsRight,
+  Gift,
   Home,
   Award,
   BarChart3,
@@ -78,6 +79,12 @@ const DEFAULT_NAV_ITEMS: NavItemDef[] = [
     icon: Cottage,
     label: "Sanctuary",
     match: (url) => url.startsWith("/sanctuary"),
+  },
+  {
+    href: "/rewards",
+    icon: Gift,
+    label: "Rewards",
+    match: (url) => url.startsWith("/rewards"),
   },
   {
     href: "/codex",

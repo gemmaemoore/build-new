@@ -30,6 +30,7 @@ module Habits
         challenges: Challenges::Current.call(@user),
         boss: active_boss,
         lucky: lucky,
+        next_reward: next_reward,
         combo: Combos.call(@user, today: @today),
         done_today: done_today,
         todos: @user.todos.open.reminders_first.limit(3).map { |t| { id: t.id, title: t.title, remind_text: t.reminder_text(@today) } },
@@ -48,6 +49,14 @@ module Habits
           energy: pick.energy,
           intention: pick.intention && { anchor: pick.intention.anchor }
         }
+      end
+
+      # The cheapest real reward on the list: something small and real to aim for.
+      def next_reward
+        reward = @user.rewards.min_by(&:cost)
+        return nil unless reward
+
+        { title: reward.title, cost: reward.cost, coins_needed: [ reward.cost - @user.progress.coins, 0 ].max }
       end
 
       # What she has already done today: evidence of progress, kindly shown.

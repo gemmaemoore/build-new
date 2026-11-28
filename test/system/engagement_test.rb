@@ -68,6 +68,23 @@ class EngagementTest < ApplicationSystemTestCase
     assert_text "Add more chores (2 ready)"
   end
 
+  test "add a real reward from the ideas and spend coins on it" do
+    user = users(:one)
+    user.progress.update!(coins: 100)
+    visit rewards_path
+    assert_text "Your rewards"
+    js_click find_button("Add idea: A sweet treat, 30 coins", visible: :all)
+    assert_text "A sweet treat"
+    js_click find_button("Treat yourself")
+    within("[role=dialog]") do
+      assert_text "Spend 30 coins"
+      js_click find_button("Yes, spend them")
+    end
+    assert_text "Enjoy: A sweet treat"
+    assert_text "Rewards enjoyed"
+    assert_equal 70, user.progress.reload.coins
+  end
+
   test "the codex, insights, badges and challenges all load" do
     visit codex_path
     assert_text "Monster Codex"
