@@ -8,10 +8,12 @@ class PasswordsController < ApplicationController
 
   def create
     if user = User.find_by(email: params[:email])
-      PasswordsMailer.reset(user).deliver_later
+      PasswordsMailer.reset(user, (request.base_url if Rails.env.development?)).deliver_later
     end
 
-    redirect_to login_path, notice: "Password reset instructions sent (if an account with that email exists)."
+    notice = "Password reset instructions sent (if an account with that email exists)."
+    notice += " In development, read the email at /letter_opener." if Rails.env.development?
+    redirect_to login_path, notice: notice
   end
 
   def edit
@@ -20,6 +22,7 @@ class PasswordsController < ApplicationController
 
   def update
     if @user.update(params.permit(:password))
+      @user.sessions.destroy_all # a reset signs out every other device
       redirect_to login_path, notice: "Password has been reset. You can sign in now."
     else
       redirect_to edit_password_path(params[:token]),

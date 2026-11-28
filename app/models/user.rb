@@ -1,5 +1,8 @@
 class User < ApplicationRecord
-  has_secure_password
+  # An hour, not the 15 minutes default: nobody should be rushed to reset a password.
+  PASSWORD_RESET_WINDOW = 1.hour
+
+  has_secure_password reset_token: { expires_in: PASSWORD_RESET_WINDOW }
   has_many :sessions, dependent: :destroy
   has_many :tasks, dependent: :destroy
   has_many :completions, dependent: :destroy
