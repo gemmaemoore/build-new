@@ -3,6 +3,7 @@ import { Head, router, usePage } from "@inertiajs/react"
 import { AppShell } from "@/components/AppShell"
 import { PageHeader } from "@/components/PageHeader"
 import { Cottage } from "@/components/sanctuary/Cottage"
+import { DecorationThumb } from "@/components/sanctuary/DecorationThumb"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 
@@ -132,48 +133,51 @@ export default function SanctuaryShow() {
           <div>
             <h2>Decoration shop</h2>
             <p className="mt-1">You have <strong>{coins}</strong> coins.</p>
-            <ul className="mt-4 grid list-none gap-3 p-0 sm:grid-cols-2">
+            <ul className="mt-4 grid list-none gap-3 p-0 2xl:grid-cols-2">
               {sanctuary.items.map((item) => {
                 const short = item.price - coins
                 const here = item.equipped_in === roomKey
                 return (
-                  <li key={item.key} className="rounded-xl border border-hairline bg-surface p-3">
-                    <p><strong>{item.name}</strong></p>
-                    <div className="mt-2 flex flex-wrap items-center gap-2">
-                      <Badge tone="muted">{SLOT_LABELS[item.slot]}</Badge>
-                      {item.rooms && <Badge tone="muted">{item.rooms.map(roomName).join(", ")} only</Badge>}
-                      {item.equipped ? (
-                        <Badge tone="accent">In {roomName(item.equipped_in!)}</Badge>
-                      ) : item.owned ? (
-                        <Badge tone="neutral">Owned</Badge>
-                      ) : (
-                        <Badge tone="signal">{item.price} coins</Badge>
-                      )}
-                    </div>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {!here && (
-                        <Button size="sm" variant="ghost" onClick={() => { setPreview(item); cottageRef.current?.scrollIntoView({ block: "center" }) }} aria-pressed={preview?.key === item.key}>
-                          Preview
-                        </Button>
-                      )}
-                      {item.owned && !here && fits(item) && (
-                        <Button
-                          size="sm"
-                          onClick={() => { setPreview(null); post(`/sanctuary/equip/${item.key}`, { room: roomKey }) }}
-                        >
-                          {item.equipped ? "Move here" : "Equip"}
-                        </Button>
-                      )}
-                      {!item.owned && (
-                        <Button
-                          size="sm"
-                          variant="secondary"
-                          disabled={short > 0}
-                          onClick={() => post(`/sanctuary/purchase/${item.key}`)}
-                        >
-                          {short > 0 ? `${short} coins to go` : "Buy"}
-                        </Button>
-                      )}
+                  <li key={item.key} className="flex min-w-0 gap-3 rounded-xl border border-hairline bg-surface p-3">
+                    <DecorationThumb itemKey={item.key} slot={item.slot} className="h-20 w-24" />
+                    <div className="min-w-0 flex-1">
+                      <p><strong>{item.name}</strong></p>
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
+                        <Badge tone="muted">{SLOT_LABELS[item.slot]}</Badge>
+                        {item.rooms && <Badge tone="muted">{item.rooms.map(roomName).join(", ")} only</Badge>}
+                        {item.equipped ? (
+                          <Badge tone="accent">In {roomName(item.equipped_in!)}</Badge>
+                        ) : item.owned ? (
+                          <Badge tone="neutral">Owned</Badge>
+                        ) : (
+                          <Badge tone="signal">{item.price} coins</Badge>
+                        )}
+                      </div>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {!here && (
+                          <Button size="sm" variant="ghost" onClick={() => { setPreview(item); cottageRef.current?.scrollIntoView({ block: "center" }) }} aria-pressed={preview?.key === item.key}>
+                            Preview
+                          </Button>
+                        )}
+                        {item.owned && !here && fits(item) && (
+                          <Button
+                            size="sm"
+                            onClick={() => { setPreview(null); post(`/sanctuary/equip/${item.key}`, { room: roomKey }) }}
+                          >
+                            {item.equipped ? "Move here" : "Equip"}
+                          </Button>
+                        )}
+                        {!item.owned && (
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            disabled={short > 0}
+                            onClick={() => post(`/sanctuary/purchase/${item.key}`)}
+                          >
+                            {short > 0 ? `${short} coins to go` : "Buy"}
+                          </Button>
+                        )}
+                      </div>
                     </div>
                   </li>
                 )
