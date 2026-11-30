@@ -20,6 +20,7 @@ class PlayerProgress < ApplicationRecord
   end
 
   def as_player_json
-    { level: level, xp: xp, coins: coins, xp_into_level: xp_into_level, xp_for_next_level: xp_for_next_level }
+    { level: level, xp: xp, coins: coins, xp_into_level: xp_into_level, xp_for_next_level: xp_for_next_level,
+      has_purses: user.household_members.exists? }
   end
 end

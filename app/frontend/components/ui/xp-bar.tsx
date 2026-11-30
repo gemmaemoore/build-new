@@ -7,10 +7,12 @@ export interface XpBarProps extends React.HTMLAttributes<HTMLDivElement> {
   xpIntoLevel: number
   xpForNextLevel: number
   coins: number
+  /** Say "family coins" when children have their own purses. */
+  family?: boolean
 }
 
 const XpBar = React.forwardRef<HTMLDivElement, XpBarProps>(
-  ({ level, xpIntoLevel, xpForNextLevel, coins, className, ...props }, ref) => {
+  ({ level, xpIntoLevel, xpForNextLevel, coins, family, className, ...props }, ref) => {
     const percent = Math.min(100, Math.round((xpIntoLevel / xpForNextLevel) * 100))
     return (
       <div ref={ref} className={cn("flex items-center gap-3 rounded-xl border border-hairline bg-surface px-4 py-2", className)} {...props}>
@@ -33,7 +35,7 @@ const XpBar = React.forwardRef<HTMLDivElement, XpBarProps>(
           </p>
         </div>
         <p className="shrink-0">
-          <strong>{coins}</strong> coins
+          <strong>{coins}</strong> {family ? "family coins" : "coins"}
         </p>
       </div>
     )

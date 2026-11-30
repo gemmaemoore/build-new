@@ -38,7 +38,7 @@ type TodayProps = {
   lucky: { opened: boolean; coins: number | null; xp: number | null }
   combo: { title: string; monster_key: string; task_ids: number[]; chores: string[]; minutes: number; bonus_xp: number; bonus_coins: number } | null
   done_today: { count: number; minutes: number; items: string[] }
-  next_reward: { title: string; cost: number; coins_needed: number } | null
+  next_reward: { title: string; cost: number; coins_needed: number; for_name: string | null } | null
 }
 
 export default function Today() {
@@ -132,7 +132,7 @@ export default function Today() {
 
         {next_reward && (
           <p className="mt-4 max-w-xl">
-            🎁 Next real reward: <strong>{next_reward.title}</strong>
+            🎁 Next real reward: <strong>{next_reward.title}</strong>{next_reward.for_name ? ` (for ${next_reward.for_name})` : ""}
             {next_reward.coins_needed > 0 ? ` (${next_reward.coins_needed} coins to go). ` : ". You can have it now! "}
             <Link href="/rewards">See rewards</Link>
           </p>

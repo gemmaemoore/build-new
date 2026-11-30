@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_28_150000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -98,6 +98,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_150000) do
     t.integer "position", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "coins", default: 0, null: false
     t.index ["user_id", "position"], name: "index_household_members_on_user_id_and_position"
     t.index ["user_id"], name: "index_household_members_on_user_id"
   end
@@ -157,8 +158,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_150000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "reference"
+    t.bigint "member_id"
     t.index ["completion_id", "kind"], name: "index_reward_transactions_once_per_completion", unique: true, where: "(completion_id IS NOT NULL)"
     t.index ["completion_id"], name: "index_reward_transactions_on_completion_id"
+    t.index ["member_id"], name: "index_reward_transactions_on_member_id"
     t.index ["user_id", "reference"], name: "index_reward_transactions_once_per_engagement_reward", unique: true, where: "((kind)::text = ANY ((ARRAY['todo'::character varying, 'boss_stage'::character varying, 'boss_defeat'::character varying, 'challenge'::character varying, 'surprise'::character varying, 'blitz'::character varying])::text[]))"
     t.index ["user_id", "reference"], name: "index_reward_transactions_once_per_one_off", unique: true, where: "((kind)::text = ANY ((ARRAY['start'::character varying, 'welcome'::character varying])::text[]))"
     t.index ["user_id", "reference"], name: "index_reward_transactions_once_per_purchase", unique: true, where: "((kind)::text = 'purchase'::text)"
@@ -455,6 +458,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_150000) do
   add_foreign_key "reward_redemptions", "rewards", on_delete: :nullify
   add_foreign_key "reward_redemptions", "users"
   add_foreign_key "reward_transactions", "completions"
+  add_foreign_key "reward_transactions", "household_members", column: "member_id", on_delete: :nullify
   add_foreign_key "reward_transactions", "users"
   add_foreign_key "rewards", "household_members", column: "member_id", on_delete: :nullify
   add_foreign_key "rewards", "users"

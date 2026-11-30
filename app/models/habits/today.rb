@@ -51,12 +51,20 @@ module Habits
         }
       end
 
-      # The cheapest real reward on the list: something small and real to aim for.
+      # The real reward closest to being affordable (coins still needed, then
+      # price): something small and real to aim for.
       def next_reward
-        reward = @user.rewards.min_by(&:cost)
+        rewards = @user.rewards.includes(:member).to_a
+        reward = rewards.min_by { |r| [ r.cost - purse_for(r), r.cost ] }
         return nil unless reward
 
-        { title: reward.title, cost: reward.cost, coins_needed: [ reward.cost - @user.progress.coins, 0 ].max }
+        { title: reward.title, cost: reward.cost, coins_needed: [ reward.cost - purse_for(reward), 0 ].max,
+          for_name: reward.member&.name }
+      end
+
+      # A reward for a person is paid from their purse; any other from the family pot.
+      def purse_for(reward)
+        reward.member ? reward.member.coins : @user.progress.coins
       end
 
       # What she has already done today: evidence of progress, kindly shown.

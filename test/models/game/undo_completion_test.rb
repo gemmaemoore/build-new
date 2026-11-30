@@ -52,6 +52,6 @@ class Game::UndoCompletionTest < ActiveSupport::TestCase
     task.complete!(today: @today)
     progress = @user.reload.progress
     assert_equal RewardTransaction.where(user: @user).sum(:xp_delta), progress.xp
-    assert_equal RewardTransaction.where(user: @user).sum(:coin_delta), progress.coins
+    assert_equal RewardTransaction.where(user: @user, member_id: nil).sum(:coin_delta), progress.coins
   end
 end

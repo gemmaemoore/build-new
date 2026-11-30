@@ -112,4 +112,34 @@ class RewardsControllerTest < ActionDispatch::IntegrationTest
     get root_path
     assert_includes response.body, "&quot;next_reward&quot;:{&quot;title&quot;:&quot;Sweet treat&quot;"
   end
+
+  test "the page shows the family pot and each purse, and a child's reward uses their purse" do
+    sam = @user.household_members.create!(name: "Sam", coins: 20)
+    pocket = @user.rewards.create!(title: "Pocket money", cost: 50, member: sam)
+    log_in_as(@user)
+    get rewards_path
+    assert_includes response.body, "&quot;pot&quot;:200"
+    assert_includes response.body, "&quot;purses&quot;:[{&quot;id&quot;:#{sam.id},&quot;name&quot;:&quot;Sam&quot;,&quot;coins&quot;:20}]"
+    assert_includes response.body, "&quot;balance&quot;:20"
+
+    post redeem_reward_path(pocket)
+    assert_match "Not enough coins in that purse", flash[:alert]
+    assert_equal 200, @user.progress.reload.coins
+    sam.update!(coins: 60)
+    post redeem_reward_path(pocket)
+    assert_match "Enjoy: Pocket money for Sam", flash[:notice]
+    assert_equal 10, sam.reload.coins
+    assert_equal 200, @user.progress.reload.coins
+  end
+
+  test "Today aims at the reward closest to affordable, using the right purse" do
+    sam = @user.household_members.create!(name: "Sam", coins: 45)
+    @user.rewards.create!(title: "Day out", cost: 400)
+    @user.rewards.create!(title: "Pocket money", cost: 50, member: sam)
+    log_in_as(@user)
+    get root_path
+    assert_includes response.body, "&quot;title&quot;:&quot;Pocket money&quot;"
+    assert_includes response.body, "&quot;coins_needed&quot;:5"
+    assert_includes response.body, "&quot;for_name&quot;:&quot;Sam&quot;"
+  end
 end

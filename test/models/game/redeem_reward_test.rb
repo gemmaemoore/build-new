@@ -56,8 +56,26 @@ class Game::RedeemRewardTest < ActiveSupport::TestCase
   end
 
   test "the person it was for is remembered" do
-    sam = @user.household_members.create!(name: "Sam")
+    sam = @user.household_members.create!(name: "Sam", coins: 80)
     pocket = @user.rewards.create!(title: "Pocket money", cost: 50, note: "£1", member: sam)
     assert_equal sam, Game::RedeemReward.call(user: @user, reward: pocket).redemption.member
+  end
+
+  test "a reward for a person is paid from their purse, not the family pot" do
+    sam = @user.household_members.create!(name: "Sam", coins: 80)
+    pocket = @user.rewards.create!(title: "Pocket money", cost: 50, member: sam)
+    result = Game::RedeemReward.call(user: @user, reward: pocket)
+    assert result.ok?
+    assert_equal 30, sam.reload.coins
+    assert_equal 100, @user.progress.reload.coins
+    assert_equal sam, RewardTransaction.find_by!(kind: "reward").member
+  end
+
+  test "a rich family pot cannot cover a child's empty purse" do
+    sam = @user.household_members.create!(name: "Sam", coins: 10)
+    pocket = @user.rewards.create!(title: "Pocket money", cost: 50, member: sam)
+    assert_equal :insufficient_coins, Game::RedeemReward.call(user: @user, reward: pocket).error
+    assert_equal 10, sam.reload.coins
+    assert_equal 100, @user.progress.reload.coins
   end
 end

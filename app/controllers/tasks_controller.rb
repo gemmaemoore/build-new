@@ -117,11 +117,12 @@ class TasksController < ApplicationController
         message: Habits::Messages.victory(task: @task, completion: completion, first: first, leveled_up: reward.leveled_up?),
         xp: reward.xp,
         coins: reward.coins,
+        purse_name: reward.member&.name,
         level: progress.level,
         leveled_up: reward.leveled_up? || !!surprise&.leveled_up?,
         badges: badges,
         surprise: surprise && { message: surprise.message, xp: surprise.xp, coins: surprise.coins,
-                                rare: surprise.rare, gift: surprise.gift },
+                                rare: surprise.rare, gift: surprise.gift, purse_name: surprise.member&.name },
         xp_to_next: progress.xp_for_next_level - progress.xp_into_level,
         wins_today: wins_today,
         next_quest: next_quest

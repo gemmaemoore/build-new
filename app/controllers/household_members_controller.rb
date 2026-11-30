@@ -13,7 +13,9 @@ class HouseholdMembersController < ApplicationController
 
   def destroy
     member = Current.user.household_members.find(params[:id])
+    returned = Game::ReturnPurse.call(member)
     member.destroy
-    redirect_to settings_path, notice: "#{member.name} removed. Their chores are unassigned."
+    note = returned.positive? ? " Their #{returned} coins went back to the family pot." : ""
+    redirect_to settings_path, notice: "#{member.name} removed. Their chores are unassigned.#{note}"
   end
 end

@@ -30,12 +30,16 @@ module Game
 
         recent = @user.reward_redemptions.where(reward_id: @reward.id).where(redeemed_at: (@at - DOUBLE_TAP_WINDOW)..).exists?
         return failure(:just_redeemed) if recent
-        return failure(:insufficient_coins) if progress.coins < @reward.cost
+        # A reward for a person is paid from their own coins; any other from the family pot.
+        member = @reward.member
+        member&.lock!
+        balance = member ? member.coins : progress.coins
+        return failure(:insufficient_coins) if balance < @reward.cost
 
-        redemption = @user.reward_redemptions.create!(reward: @reward, member: @reward.member, title: @reward.title,
+        redemption = @user.reward_redemptions.create!(reward: @reward, member: member, title: @reward.title,
                                                       note: @reward.note, cost: @reward.cost, redeemed_at: @at)
-        RewardTransaction.create!(user: @user, kind: "reward", reference: "redemption:#{redemption.id}", coin_delta: -@reward.cost)
-        progress.update!(coins: progress.coins - @reward.cost)
+        RewardTransaction.create!(user: @user, kind: "reward", reference: "redemption:#{redemption.id}", coin_delta: -@reward.cost, member: member)
+        member ? member.update!(coins: member.coins - @reward.cost) : progress.update!(coins: progress.coins - @reward.cost)
         Result.new(ok: true, redemption: redemption)
       end
     end

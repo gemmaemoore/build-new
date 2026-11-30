@@ -30,7 +30,7 @@ class BlitzController < ApplicationController
     Achievements::Evaluator.call(Current.user) if completion&.reward&.awarded
     if completion
       reward = completion.reward
-      notice = reward&.awarded ? "Done! +#{reward.xp} XP, +#{reward.coins} coins." : "Done!"
+      notice = reward&.awarded ? "Done! +#{reward.xp} XP, +#{reward.coins} coins#{" for #{reward.member.name}" if reward.member}." : "Done!"
       surprise = Game::Surprise.after_win(user: Current.user, completion: completion) if reward&.awarded
       notice = "#{notice} #{surprise.summary}" if surprise
       notice = "#{notice} #{boss_notice(completion.boss_results)}" if completion.boss_results.present?

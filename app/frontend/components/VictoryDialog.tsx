@@ -70,7 +70,7 @@ export function VictoryDialog() {
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <Badge tone="signal">+{victory.xp} XP</Badge>
-            <Badge tone="signal">+{victory.coins} coins</Badge>
+            <Badge tone="signal">+{victory.coins} coins{victory.purse_name ? ` for ${victory.purse_name}` : ""}</Badge>
           </div>
           {victory.surprise && (
             <div className={`surprise-card mt-3 ${victory.surprise.rare ? "rare" : ""}`} role="status">
@@ -82,7 +82,7 @@ export function VictoryDialog() {
                 </p>
               </div>
               <div className="mt-2 flex flex-wrap gap-2">
-                {victory.surprise.coins > 0 && <Badge tone="signal">+{victory.surprise.coins} coins</Badge>}
+                {victory.surprise.coins > 0 && <Badge tone="signal">+{victory.surprise.coins} coins{victory.surprise.purse_name ? ` for ${victory.surprise.purse_name}` : ""}</Badge>}
                 {victory.surprise.xp > 0 && <Badge tone="signal">+{victory.surprise.xp} XP</Badge>}
                 {victory.surprise.gift && <Badge tone="accent">{victory.surprise.gift} for your cottage</Badge>}
               </div>

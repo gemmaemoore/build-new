@@ -18,6 +18,8 @@ module Onboarding
         user.sanctuary_placements.delete_all
         # peak_level only ever rises, so reset it explicitly or locked cottage
         # rooms would stay open after a reset.
+        user.reward_redemptions.delete_all
+        user.household_members.update_all(coins: 0)
         user.progress.update!(xp: 0, coins: 0, peak_level: 1)
         user.update!(onboarded_at: nil, onboarding_draft: {})
       end

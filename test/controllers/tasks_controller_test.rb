@@ -192,4 +192,16 @@ class TasksControllerTest < ActionDispatch::IntegrationTest
     post split_task_path(users(:two).tasks.create!(title: "Theirs"))
     assert_response :not_found
   end
+
+  test "finishing a quest assigned to a child pays their purse and the win says so" do
+    log_in_as(users(:one))
+    users(:one).tasks.destroy_all
+    sam = users(:one).household_members.create!(name: "Sam")
+    task = users(:one).tasks.create!(title: "Tidy toys", effort: "small", assignee: sam)
+    pot = users(:one).progress.reload.coins
+    post complete_task_path(task)
+    assert_equal task.coins, sam.reload.coins
+    assert_equal pot, users(:one).progress.reload.coins
+    assert_equal "Sam", flash[:victory][:purse_name]
+  end
 end

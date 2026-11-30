@@ -15,7 +15,7 @@ class SettingsController < ApplicationController
       anchors: Onboarding::Complete::ANCHORS,
       reminder_hours: User::REMINDER_HOURS,
       push: { configured: Push.configured?, public_key: Push.public_key },
-      household: Current.user.household_members.map { |m| { id: m.id, name: m.name } }
+      household: Current.user.household_members.map { |m| { id: m.id, name: m.name, coins: m.coins } }
     }
   end
 

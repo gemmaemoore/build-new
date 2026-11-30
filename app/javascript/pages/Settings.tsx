@@ -38,7 +38,7 @@ export default function Settings() {
       anchors: string[]
       reminder_hours: number[]
       push: { configured: boolean; public_key: string | null }
-      household: { id: number; name: string }[]
+      household: { id: number; name: string; coins: number }[]
     }>
   >()
   const errors = props.errors ?? {}
@@ -210,13 +210,16 @@ export default function Settings() {
           <h2>Household</h2>
           <p className="caption mt-1">
             Add the people you share chores with. Then you can give a chore to someone, or have it take turns. They share
-            your account (there are no separate logins).
+            your account (there are no separate logins). Quests you give someone pay their coins into their own purse.
           </p>
           {props.household.length > 0 && (
             <ul className="mt-3 list-none divide-y divide-hairline p-0">
               {props.household.map((m) => (
                 <li key={m.id} className="flex items-center gap-3 py-2">
-                  <span className="flex-1">{m.name}</span>
+                  <span className="flex-1">
+                    {m.name}
+                    <span className="block caption">{m.coins} coins in their purse</span>
+                  </span>
                   <Button size="sm" variant="ghost" aria-label={`Remove ${m.name}`} onClick={() => router.delete(`/household_members/${m.id}`, { preserveScroll: true })}>
                     Remove
                   </Button>

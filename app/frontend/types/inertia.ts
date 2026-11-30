@@ -135,6 +135,8 @@ export type Player = {
   coins: number
   xp_into_level: number
   xp_for_next_level: number
+  /** True once the household has people, so coins are split into purses. */
+  has_purses: boolean
 }
 
 export type Challenge = {
@@ -165,7 +167,8 @@ export type Victory = {
   coins: number
   level: number
   leveled_up: boolean
-  surprise: { message: string; xp: number; coins: number; rare: boolean; gift: string | null } | null
+  purse_name: string | null
+  surprise: { message: string; xp: number; coins: number; rare: boolean; gift: string | null; purse_name: string | null } | null
   xp_to_next: number
   wins_today: number
   next_quest: { id: number; title: string; minutes: number; xp: number; monster_key: string; fantasy_title: string } | null

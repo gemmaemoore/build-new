@@ -8,6 +8,7 @@ class HouseholdMember < ApplicationRecord
   belongs_to :user
   has_many :tasks, foreign_key: :assignee_id, inverse_of: :assignee, dependent: :nullify
 
+  validates :coins, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
   validates :name, presence: true, length: { maximum: 40 }
   validates :name, uniqueness: { scope: :user_id, case_sensitive: false }
   validate :within_limit, on: :create

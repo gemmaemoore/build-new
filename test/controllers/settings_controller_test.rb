@@ -104,4 +104,23 @@ class SettingsControllerTest < ActionDispatch::IntegrationTest
     follow_redirect!
     assert_includes response.body, "Name can"
   end
+
+  test "removing a person returns their coins to the family pot" do
+    log_in_as(users(:one))
+    task = users(:one).tasks.create!(title: "Toys", effort: "small", assignee: users(:one).household_members.create!(name: "Sam"))
+    task.complete!(today: users(:one).today)
+    earned = users(:one).household_members.first.coins
+    pot = users(:one).progress.reload.coins
+
+    delete household_member_path(users(:one).household_members.first)
+    assert_match "went back to the family pot", flash[:notice]
+    assert_equal pot + earned, users(:one).progress.reload.coins
+  end
+
+  test "settings show each person's purse" do
+    log_in_as(users(:one))
+    users(:one).household_members.create!(name: "Sam", coins: 12)
+    get settings_path
+    assert_includes response.body, "&quot;coins&quot;:12"
+  end
 end

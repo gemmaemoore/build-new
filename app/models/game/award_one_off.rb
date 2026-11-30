@@ -8,7 +8,8 @@ module Game
       def leveled_up? = to_level > from_level
     end
 
-    def self.call(user:, kind:, reference:, xp:, coins: 0)
+    # `member`: when given, the coins go to that person's purse instead of the pot.
+    def self.call(user:, kind:, reference:, xp:, coins: 0, member: nil)
       PlayerProgress.transaction do
         progress = user.progress
         progress.lock!
@@ -16,15 +17,17 @@ module Game
 
         return none(from_level) if RewardTransaction.exists?(user: user, kind: kind, reference: reference)
 
+        member&.lock!
         begin
           RewardTransaction.transaction(requires_new: true) do
-            RewardTransaction.create!(user: user, kind: kind, reference: reference, xp_delta: xp, coin_delta: coins)
+            RewardTransaction.create!(user: user, kind: kind, reference: reference, xp_delta: xp, coin_delta: coins, member: member)
           end
         rescue ActiveRecord::RecordNotUnique
           return none(from_level)
         end
 
-        progress.update!(xp: progress.xp + xp, coins: progress.coins + coins)
+        progress.update!(xp: progress.xp + xp, coins: member ? progress.coins : progress.coins + coins)
+        member&.update!(coins: member.coins + coins)
         Result.new(awarded: true, xp: xp, coins: coins, from_level: from_level, to_level: progress.level)
       end
     end

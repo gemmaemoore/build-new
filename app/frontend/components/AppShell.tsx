@@ -51,6 +51,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               xpIntoLevel={player.xp_into_level}
               xpForNextLevel={player.xp_for_next_level}
               coins={player.coins}
+              family={player.has_purses}
             />
           )}
           {children}

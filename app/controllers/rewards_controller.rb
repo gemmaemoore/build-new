@@ -8,6 +8,8 @@ class RewardsController < ApplicationController
   def index
     user = Current.user
     render inertia: "rewards/Index", props: {
+      pot: user.progress.coins,
+      purses: user.household_members.map { |m| { id: m.id, name: m.name, coins: m.coins } },
       rewards: user.rewards.includes(:member).map { |r| reward_json(r) },
       redemptions: user.reward_redemptions.includes(:member).newest_first.limit(20).map { |r| redemption_json(r) },
       suggestions: Game::Catalog.reward_suggestions.fetch("categories"),
@@ -44,7 +46,7 @@ class RewardsController < ApplicationController
       who = @reward.member ? " for #{@reward.member.name}" : ""
       redirect_to rewards_path, notice: "Enjoy: #{@reward.title}#{who}! You earned it."
     else
-      message = { insufficient_coins: "Not enough coins for that one yet.",
+      message = { insufficient_coins: "Not enough coins in that purse for that one yet.",
                   just_redeemed: "That one was just claimed. Check the list below." }.fetch(result.error, "That didn't work.")
       redirect_to rewards_path, alert: message
     end
@@ -63,7 +65,8 @@ class RewardsController < ApplicationController
 
     def reward_json(reward)
       { id: reward.id, title: reward.title, cost: reward.cost, note: reward.note, category: reward.category,
-        member_id: reward.member_id, member_name: reward.member&.name }
+        member_id: reward.member_id, member_name: reward.member&.name,
+        balance: reward.member ? reward.member.coins : reward.user.progress.coins }
     end
 
     def redemption_json(redemption)

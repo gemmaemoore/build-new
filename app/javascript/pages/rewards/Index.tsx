@@ -19,7 +19,8 @@ import {
 
 import type { PageProps } from "@/types/inertia"
 
-type Reward = { id: number; title: string; cost: number; note: string | null; category: string; member_id: number | null; member_name: string | null }
+type Reward = { id: number; title: string; cost: number; note: string | null; category: string; member_id: number | null; member_name: string | null; balance: number }
+type Purse = { id: number; name: string; coins: number }
 type Redemption = { id: number; title: string; note: string | null; cost: number; member_name: string | null; redeemed_at: string; given: boolean }
 type Idea = { title: string; cost: number; note?: string }
 type IdeaGroup = { key: string; label: string; items: Idea[] }
@@ -99,9 +100,8 @@ function RewardForm({
 }
 
 export default function Rewards() {
-  const { props } = usePage<PageProps<{ rewards: Reward[]; redemptions: Redemption[]; suggestions: IdeaGroup[]; members: Member[] }>>()
-  const { rewards, redemptions, suggestions, members } = props
-  const coins = props.player?.coins ?? 0
+  const { props } = usePage<PageProps<{ pot: number; purses: Purse[]; rewards: Reward[]; redemptions: Redemption[]; suggestions: IdeaGroup[]; members: Member[] }>>()
+  const { pot, purses, rewards, redemptions, suggestions, members } = props
   const [editing, setEditing] = useState<Reward | "new" | null>(null)
   const [confirm, setConfirm] = useState<Reward | null>(null)
 
@@ -124,7 +124,17 @@ export default function Rewards() {
           actions={<Button onClick={() => setEditing("new")}>Add a reward</Button>}
         />
 
-        <p className="mt-4">You have <strong>{coins}</strong> coins to spend.</p>
+        <section className="mt-4" aria-label="Coins to spend">
+          <ul className="flex list-none flex-wrap gap-2 p-0">
+            <li><Badge tone="signal">Family pot: {pot} coins</Badge></li>
+            {purses.map((p) => <li key={p.id}><Badge tone="accent">{p.name}: {p.coins} coins</Badge></li>)}
+          </ul>
+          {purses.length > 0 && (
+            <p className="caption mt-2">
+              Quests you give to someone pay into their own purse, and rewards for them come out of it. Everything else goes to the family pot.
+            </p>
+          )}
+        </section>
 
         <section className="mt-6" aria-label="Your rewards">
           <h2>Your rewards</h2>
@@ -135,7 +145,7 @@ export default function Rewards() {
           ) : (
             <ul className="mt-4 grid list-none gap-4 p-0 sm:grid-cols-2">
               {rewards.map((r) => {
-                const short = r.cost - coins
+                const short = r.cost - r.balance
                 return (
                   <li key={r.id} className="rounded-2xl border border-hairline bg-surface p-4">
                     <div className="flex items-start gap-2">
@@ -163,9 +173,9 @@ export default function Rewards() {
                           aria-label={`Coins towards ${r.title}`}
                           aria-valuemin={0}
                           aria-valuemax={r.cost}
-                          aria-valuenow={coins}
+                          aria-valuenow={r.balance}
                         >
-                          <div className="h-full rounded-full bg-accent-strong" style={{ width: `${Math.round((coins / r.cost) * 100)}%` }} />
+                          <div className="h-full rounded-full bg-accent-strong" style={{ width: `${Math.round((r.balance / r.cost) * 100)}%` }} />
                         </div>
                         <p className="caption mt-1">{short} coins to go</p>
                       </>
@@ -243,7 +253,7 @@ export default function Rewards() {
             <DialogHeader>
               <DialogTitle>Treat yourself?</DialogTitle>
               <DialogDescription>
-                {confirm && <>Spend <strong>{confirm.cost} coins</strong> on {confirm.title}{confirm.member_name ? ` for ${confirm.member_name}` : ""}? You'll have {coins - confirm.cost} left.</>}
+                {confirm && <>Spend <strong>{confirm.cost} coins</strong> {confirm.member_name ? `from ${confirm.member_name}'s purse` : "from the family pot"} on {confirm.title}? {confirm.member_name ? `${confirm.member_name} will` : "You'll"} have {confirm.balance - confirm.cost} left.</>}
               </DialogDescription>
             </DialogHeader>
             <DialogFooter>
