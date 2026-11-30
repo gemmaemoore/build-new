@@ -1,0 +1,44 @@
+# One caption per screenshot, in order. docs/demo/README.md and the video are both
+# generated from this file (script/demo/readme.rb and script/demo/record.rb).
+- file: 01-welcome-landing
+  title: 'Defeat chaos. Build calm.'
+  text: 'Nest Quest turns housework into tiny quests. Most take 2 to 5 minutes, and there are no streaks to lose.'
+- file: 02-choose-rooms
+  title: 'Tell it which rooms you have'
+  text: 'Keep the rooms you have and remove the ones you don''t. Select all rooms, or preload everything in one tap.'
+- file: 03-choose-chores
+  title: 'Pick the chores you want'
+  text: 'The usual housework is suggested for every room, with sensible frequencies. Tick a few, or select them all. Chosen chores are ready from today.'
+- file: 04-today-first-step
+  title: 'One thing, and one next step'
+  text: 'Today shows a single small quest. The bird shows your next getting-started step, one at a time, so you always know where to start.'
+- file: 05-tiny-steps
+  title: 'Stuck? Try tiny steps'
+  text: 'Break any task into a short checklist, or just start with two minutes. Starting counts, even if you stop.'
+- file: 06-win-with-surprise
+  title: 'Every win feels good'
+  text: 'Coins and XP, a win counter, an easy "next one", and now and then a happy surprise from the bird.'
+- file: 07-lucky-and-stack
+  title: 'A lucky button and a stack-it combo'
+  text: 'The bird leaves something shiny every day. Quick chores in one room can become a boss battle in one tap.'
+- file: 08-blitz-choose
+  title: 'Tidy blitz, with chores you choose'
+  text: 'Pick 5 to 20 minutes and tick the chores you fancy, or let it pick for you. Music from Spotify is optional.'
+- file: 09-blitz-pill-on-today
+  title: 'Come back to your blitz any time'
+  text: 'Leave the screen and the timer keeps counting. A pill on every screen takes you straight back to it.'
+- file: 10-boss-battle
+  title: 'Stack chores for a bigger win'
+  text: 'Each chore is a stage that clears itself when you finish it. Clear them all for a bigger payout.'
+- file: 11-cottage-next-treat
+  title: 'Spend coins on a cosy cottage'
+  text: 'Your next treat is always in view. Decorations have pictures, and new rooms unlock as you level up.'
+- file: 12-rewards-with-purses
+  title: 'Real rewards for real coins'
+  text: 'Add your own: a sweet treat, a pamper evening, pocket money. You choose the list and what is fair.'
+- file: 13-household-purses
+  title: 'Everyone has a purse'
+  text: 'Give chores to your kids and they earn coins of their own. Rewards for them come out of their purse.'
+- file: 14-help
+  title: 'Help is one tap away'
+  text: 'A short guide, the getting-started checklist and answers to common questions.'
