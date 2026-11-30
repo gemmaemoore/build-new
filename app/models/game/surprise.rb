@@ -36,6 +36,11 @@ module Game
       grant(user: user, reference: "daily:#{user.today.iso8601}", prizes: prizes, rng: rng)
     end
 
+    # Has the lucky button ever been opened?
+    def self.opened_ever?(user)
+      RewardTransaction.where(user: user, kind: "surprise").where("reference LIKE 'daily:%'").exists?
+    end
+
     # What was opened today, from the ledger, or nil if not yet opened.
     def self.daily_row(user)
       RewardTransaction.find_by(user: user, kind: "surprise", reference: "daily:#{user.today.iso8601}")

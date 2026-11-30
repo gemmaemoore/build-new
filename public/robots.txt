@@ -19,6 +19,7 @@ Disallow: /sanctuary
 Disallow: /plan
 Disallow: /todos
 Disallow: /rewards
+Disallow: /help
 Disallow: /battles
 Disallow: /codex
 Disallow: /insights

@@ -30,6 +30,7 @@ module Habits
         challenges: Challenges::Current.call(@user),
         boss: active_boss,
         lucky: lucky,
+        getting_started: GettingStarted.call(@user),
         next_reward: next_reward,
         combo: Combos.call(@user, today: @today),
         done_today: done_today,

@@ -39,11 +39,12 @@ type TodayProps = {
   combo: { title: string; monster_key: string; task_ids: number[]; chores: string[]; minutes: number; bonus_xp: number; bonus_coins: number } | null
   done_today: { count: number; minutes: number; items: string[] }
   next_reward: { title: string; cost: number; coins_needed: number; for_name: string | null } | null
+  getting_started: { done: number; total: number; next: { key: string; label: string; detail: string; href: string; cta: string; position: number } } | null
 }
 
 export default function Today() {
   const { props } = usePage<PageProps<TodayProps>>()
-  const { greeting, prompt, one_thing, week, today, identity, anchors, default_anchor, treat, achievements, sanctuary, todos, todo_open_count, boss, challenges, lucky, combo, done_today, next_reward } = props
+  const { greeting, prompt, one_thing, week, today, identity, anchors, default_anchor, treat, achievements, sanctuary, todos, todo_open_count, boss, challenges, lucky, combo, done_today, next_reward, getting_started } = props
   const [newTodo, setNewTodo] = useState("")
   const [excluded, setExcluded] = useState<number[]>([])
   const [focus, setFocus] = useState<FocusTarget | null>(null)
@@ -65,7 +66,23 @@ export default function Today() {
       <AppShell>
         <h1>{greeting}</h1>
 
-        {prompt && (
+        {getting_started ? (
+          <BirdSays className="mt-4">
+            <p>
+              <strong>Step {getting_started.next.position} of {getting_started.total}: {getting_started.next.label}.</strong>{" "}
+              {getting_started.next.detail}
+            </p>
+            <div className="mt-2 flex flex-wrap items-center gap-3">
+              {getting_started.next.href !== "/" && (
+                <Button asChild size="sm"><Link href={getting_started.next.href}>{getting_started.next.cta}</Link></Button>
+              )}
+              <Link href="/help" className="text-sm">All the steps</Link>
+              <button type="button" className="cursor-pointer text-sm underline" onClick={() => router.post("/help/hide", {}, { preserveScroll: true })}>
+                Hide tips
+              </button>
+            </div>
+          </BirdSays>
+        ) : prompt && (
           <BirdSays className="mt-4">
             <p>
               {prompt.message}

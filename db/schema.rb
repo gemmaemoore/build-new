@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_110000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -438,6 +438,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_100000) do
     t.integer "reminder_hour", default: 9, null: false
     t.date "last_reminded_on"
     t.boolean "reminder_email", default: true, null: false
+    t.jsonb "help_progress", default: {}, null: false
+    t.datetime "getting_started_hidden_at"
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 

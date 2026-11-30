@@ -31,6 +31,10 @@ Rails.application.routes.draw do
   post "blitz/finish", to: "blitz#finish", as: :blitz_finish
   post "blitz/:id/complete", to: "blitz#complete", as: :blitz_complete
 
+  get  "help",         to: "help#show",    as: :help
+  post "help/hide",    to: "help#hide",    as: :hide_getting_started
+  post "help/restore", to: "help#restore", as: :restore_getting_started
+
   get "quests",    to: "quests#index",      as: :quests
   get "sanctuary", to: "sanctuaries#show",  as: :sanctuary
 

@@ -26,6 +26,7 @@ class BlitzController < ApplicationController
   # the victory dialog so the sprint is not interrupted; badges still count.
   def complete
     task = Current.user.tasks.find(params[:id])
+    Current.user.mark_tried!(:blitz)
     completion = task.complete!(today: Current.user.today)
     Achievements::Evaluator.call(Current.user) if completion&.reward&.awarded
     if completion

@@ -20,6 +20,13 @@ class User < ApplicationRecord
   has_many :owned_decorations, dependent: :destroy
   has_many :sanctuary_placements, dependent: :destroy
 
+  # Remember that a one-off thing was tried (used by the getting-started list).
+  def mark_tried!(key)
+    return if help_progress[key.to_s] == true
+
+    update_columns(help_progress: help_progress.merge(key.to_s => true))
+  end
+
   REMINDER_HOURS = [ 8, 9, 12, 15, 18, 20 ].freeze
 
   # Signed, expiring-never link in reminder emails to switch them off in one tap.

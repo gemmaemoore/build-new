@@ -4,6 +4,7 @@ import {
   ChevronsLeft,
   ChevronsRight,
   Gift,
+  HelpCircle,
   Home,
   Award,
   BarChart3,
@@ -103,6 +104,12 @@ const DEFAULT_NAV_ITEMS: NavItemDef[] = [
     icon: Award,
     label: "Badges",
     match: (url) => url.startsWith("/achievements"),
+  },
+  {
+    href: "/help",
+    icon: HelpCircle,
+    label: "Help",
+    match: (url) => url.startsWith("/help"),
   },
 ]
 
