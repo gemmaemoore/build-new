@@ -43,11 +43,14 @@ namespace :nest_quest do
     draft.save!
     Onboarding::Complete.call(user: user, draft: draft, display_name: "Gemma", anchor: "after dinner", treat: "a podcast")
 
-    sam = user.household_members.create!(name: "Sam", coins: 25)
-    alex = user.household_members.create!(name: "Alex", coins: 60)
-    user.tasks.where(room: "kids_room").order(:id).each_with_index { |t, i| t.update!(assignee: i.even? ? sam : alex) }
+    jasmine = user.household_members.create!(name: "Jasmine", coins: 25)
+    oscar = user.household_members.create!(name: "Oscar", coins: 60)
+    layla = user.household_members.create!(name: "Layla", coins: 40)
+    kids = [ jasmine, oscar, layla ]
+    user.tasks.where(room: "kids_room").order(:id).each_with_index { |t, i| t.update!(assignee: kids[i % kids.size]) }
     user.progress.update!(xp: 130, coins: 140)
-    [ [ "A sweet treat", 30, nil, nil ], [ "Pamper evening", 150, nil, nil ], [ "Pocket money", 50, "£1", alex ], [ "Movie night", 100, nil, sam ] ].each do |title, cost, note, member|
+    [ [ "A sweet treat", 30, nil, nil ], [ "Pamper evening", 150, nil, nil ], [ "Pocket money", 50, "£1", oscar ],
+      [ "Movie night", 100, nil, jasmine ], [ "Stay up 30 minutes later", 40, nil, layla ] ].each do |title, cost, note, member|
       user.rewards.create!(title: title, cost: cost, note: note, member: member)
     end
     %w[table_lamp meadow_frame woven_rug].each do |key|
