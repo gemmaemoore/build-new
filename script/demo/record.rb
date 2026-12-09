@@ -16,6 +16,8 @@ slides = captions.map do |c|
   { short: c["short"], line: c["line"], image: "data:image/png;base64,#{data}" }
 end
 
+icon = "data:image/png;base64,#{Base64.strict_encode64(File.binread(File.expand_path('../../public/icon.png', __dir__)))}"
+
 html = <<~HTML
   <!doctype html><meta charset="utf-8">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@600;700&display=swap">
@@ -23,13 +25,15 @@ html = <<~HTML
   <canvas id="c" width="1920" height="1080"></canvas>
   <script>
     const slides = #{JSON.generate(slides)};
+    const ICON = '#{icon}';
     const W = 1920, H = 1080;
-    const INTRO = 3.2, EACH = 3.3, OUTRO = 3.6;
+    const TITLE = 2.8, HOOK = 3.2, INTRO = TITLE + HOOK, EACH = 3.3, OUTRO = 3.8;
     const INK = '#0e3441', AQUA = '#19d3e3', DEEP = '#0a6a80', CORAL = '#ff6b57', CREAM = '#fffdf9', SUN = '#ffc93c';
     const DISPLAY = 'Quicksand, ui-rounded, "Avenir Next", system-ui, sans-serif';
     const BODY = 'Nunito, ui-rounded, "Avenir Next", system-ui, sans-serif';
     const c = document.getElementById('c'), ctx = c.getContext('2d');
     const images = slides.map(s => { const i = new Image(); i.src = s.image; return i; });
+    const icon = new Image(); icon.src = ICON;
 
     const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
     const easeOut = t => 1 - Math.pow(1 - clamp(t), 3);
@@ -53,6 +57,24 @@ html = <<~HTML
         ctx.globalAlpha = 1 - clamp(t); ctx.beginPath(); ctx.arc(cx + Math.cos(a) * d, cy + Math.sin(a) * d, s, 0, 7); ctx.fill();
       }
       ctx.restore();
+    }
+
+    // Title card: the app icon pops in, then the name and tagline.
+    function title(t) {
+      bg(CREAM);
+      ctx.fillStyle = AQUA; ctx.fillRect(0, 0, W, 18);
+      const p = easeBack(t / 0.6), s = 0.6 + 0.4 * p, size = 300;
+      ctx.save(); ctx.translate(W / 2, 330); ctx.scale(s, s); ctx.globalAlpha = clamp(t / 0.25);
+      ctx.shadowColor = 'rgba(6, 42, 51, 0.35)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16;
+      roundRect(-size / 2, -size / 2, size, size, 70); ctx.save(); ctx.clip(); ctx.drawImage(icon, -size / 2, -size / 2, size, size); ctx.restore(); ctx.restore();
+      const n = easeOut((t - 0.5) / 0.5);
+      ctx.save(); ctx.globalAlpha = clamp((t - 0.5) / 0.4); ctx.translate(0, (1 - n) * 40);
+      ctx.font = '700 190px ' + DISPLAY; ctx.textAlign = 'left';
+      const a = 'Nest ', b = 'Quest', wa = ctx.measureText(a).width, wb = ctx.measureText(b).width, x0 = (W - wa - wb) / 2;
+      ctx.fillStyle = INK; ctx.fillText(a, x0, 690); ctx.fillStyle = DEEP; ctx.fillText(b, x0 + wa, 690); ctx.restore();
+      ctx.save(); ctx.globalAlpha = clamp((t - 1.2) / 0.5); ctx.textAlign = 'center';
+      ctx.fillStyle = INK; ctx.font = '700 64px ' + BODY; ctx.fillText('Defeat chaos. Build calm.', W / 2, 800); ctx.restore();
+      ctx.textAlign = 'left';
     }
 
     function intro(t) {
@@ -117,12 +139,14 @@ html = <<~HTML
       ctx.fillStyle = INK; ctx.font = '700 150px ' + DISPLAY; ctx.fillText('Start with 2 minutes.', W / 2, 610); ctx.restore();
       ctx.save(); ctx.globalAlpha = clamp((t - 1.6) / 0.5);
       ctx.fillStyle = '#062a33'; ctx.font = '700 52px ' + BODY; ctx.fillText('Nothing resets. Nothing is lost.', W / 2, 760); ctx.restore();
+      ctx.save(); ctx.globalAlpha = clamp((t - 2.2) / 0.5);
+      ctx.fillStyle = CREAM; ctx.font = '700 92px ' + DISPLAY; ctx.fillText('Nest Quest', W / 2, 930); ctx.restore();
       ctx.textAlign = 'left';
     }
 
     async function record() {
       try { await Promise.all([document.fonts.load('700 100px Quicksand'), document.fonts.load('700 40px Nunito')]); } catch (e) {}
-      await Promise.all(images.map(i => i.decode()));
+      await Promise.all([...images, icon].map(i => i.decode()));
       const stream = c.captureStream(30);
       const rec = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9', videoBitsPerSecond: 6000000 });
       const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
@@ -132,7 +156,8 @@ html = <<~HTML
         (function frame() {
           const t = (performance.now() - t0) / 1000;
           if (t >= total) return done();
-          if (t < INTRO) intro(t);
+          if (t < TITLE) title(t);
+          else if (t < INTRO) intro(t - TITLE);
           else if (t >= total - OUTRO) outro(t - (total - OUTRO));
           else { const rel = t - INTRO, i = Math.min(slides.length - 1, Math.floor(rel / EACH)); slide(i, rel - i * EACH); }
           // thin progress bar along the bottom
