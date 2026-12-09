@@ -49,8 +49,8 @@ export default function Home() {
             </div>
             <h1>Defeat chaos. Build calm.</h1>
             <p className="mt-4 text-lg">
-              Tiny chores, big little wins. Most quests take 2 to 5 minutes, and every win earns points,
-              coins and the odd happy surprise for your cosy cottage.
+              Tiny chores, real wins. Most quests take 2 to 5 minutes, and every win earns points,
+              coins and now and then a happy surprise for your cosy cottage.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Button asChild size="lg">

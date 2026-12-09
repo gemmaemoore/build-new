@@ -236,7 +236,7 @@ export default function Settings() {
           >
             <div className="min-w-0 flex-1 space-y-2">
               <label htmlFor="new-member">Add a person</label>
-              <Input id="new-member" value={newMember} maxLength={40} placeholder="Sam" aria-invalid={!!errors.household} onChange={(e) => setNewMember(e.target.value)} />
+              <Input id="new-member" value={newMember} maxLength={40} placeholder="Their first name" aria-invalid={!!errors.household} onChange={(e) => setNewMember(e.target.value)} />
               {errors.household && <p className="text-xs text-danger-display">{errors.household}</p>}
             </div>
             <Button type="submit" variant="secondary" disabled={newMember.trim() === ""}>Add</Button>
