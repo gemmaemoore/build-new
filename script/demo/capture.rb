@@ -66,6 +66,10 @@ begin
   sleep 1
   d.execute_script("window.scrollTo(0, 820)"); shot.("07-lucky-and-stack")
 
+  # Stack the combo into a boss battle now, while its quick chores are still on the board.
+  click.("button", "Fight them as a boss battle") rescue nil
+  sleep 2.2; shot.("10-boss-battle") if d.current_url.include?("/battles/")
+
   # Win a few quests until the bird finds a surprise (it is random), for the screenshot.
   go.("/quests")
   captured = false
@@ -82,7 +86,8 @@ begin
   puts "no surprise appeared; used the last win" unless captured
   click.("button", "That's enough for now") rescue click.("button", "Lovely") rescue nil
 
-  go.("/blitz"); d.execute_script("window.scrollTo(0, 330)"); shot.("08-blitz-choose")
+  go.("/blitz")
+  d.execute_script("document.querySelector('section[aria-label=\"Choose your chores\"] h2').scrollIntoView(); window.scrollBy(0, -28)"); shot.("08-blitz-choose")
   click.("button", "Start the blitz"); sleep 1
   go.("/")
   d.execute_script("window.scrollTo(0, 0)"); shot.("09-blitz-pill-on-today")
@@ -90,8 +95,6 @@ begin
   # The blitz lives in the browser; end it so its pill doesn't cover later screens.
   d.execute_script("localStorage.removeItem('nestquest:blitz'); window.dispatchEvent(new Event('nestquest:blitz-change'))")
   go.("/")
-  click.("button", "Fight them as a boss battle") rescue nil
-  sleep 2.2; shot.("10-boss-battle") if d.current_url.include?("/battles/")
   go.("/sanctuary")
   d.execute_script("document.querySelector('section[aria-label=\"Your next treat\"]').scrollIntoView()"); shot.("11-cottage-next-treat")
   go.("/rewards"); d.execute_script("window.scrollTo(0, 560)"); shot.("12-rewards-with-purses")

@@ -1,5 +1,7 @@
-# One caption per screenshot, in order. docs/demo/README.md and the video are both
-# generated from this file (script/demo/readme.rb and script/demo/record.rb).
+# One caption per screenshot, in order. docs/demo/README.md, the tour page and the
+# video are all made from this file (script/demo/readme.rb and script/demo/record.rb).
+# Every entry has a full caption (title, text). Entries with `video: true` also
+# have a punchy `short` headline and a `line` for the short video.
 - file: 01-welcome-landing
   title: 'Defeat chaos. Build calm.'
   text: 'Nest Quest turns housework into tiny quests. Most take 2 to 5 minutes, and there are no streaks to lose.'
@@ -12,33 +14,57 @@
 - file: 04-today-first-step
   title: 'One thing, and one next step'
   text: 'Today shows a single small quest. The bird shows your next getting-started step, one at a time, so you always know where to start.'
+  video: true
+  short: 'One thing. Not a list.'
+  line: 'Today shows one small quest and your next step.'
 - file: 05-tiny-steps
   title: 'Stuck? Try tiny steps'
   text: 'Break any task into a short checklist, or just start with two minutes. Starting counts, even if you stop.'
+  video: true
+  short: 'Two minutes is enough.'
+  line: 'Start tiny. Stuck? Break it into steps.'
 - file: 06-win-with-surprise
   title: 'Every win feels good'
   text: 'Coins and XP, a win counter, an easy "next one", and now and then a happy surprise from the bird.'
+  video: true
+  short: 'Every win pays out.'
+  line: 'Coins, XP, and a surprise from the bird.'
 - file: 07-lucky-and-stack
   title: 'A lucky button and a stack-it combo'
   text: 'The bird leaves something shiny every day. Quick chores in one room can become a boss battle in one tap.'
 - file: 08-blitz-choose
   title: 'Tidy blitz, with chores you choose'
   text: 'Pick 5 to 20 minutes and tick the chores you fancy, or let it pick for you. Music from Spotify is optional.'
+  video: true
+  short: 'Beat the clock.'
+  line: 'Pick your chores. Race a timer. Add music.'
 - file: 09-blitz-pill-on-today
   title: 'Come back to your blitz any time'
   text: 'Leave the screen and the timer keeps counting. A pill on every screen takes you straight back to it.'
 - file: 10-boss-battle
   title: 'Stack chores for a bigger win'
   text: 'Each chore is a stage that clears itself when you finish it. Clear them all for a bigger payout.'
+  video: true
+  short: 'Chores become boss fights.'
+  line: 'Stack them. Clear them all. Win big.'
 - file: 11-cottage-next-treat
   title: 'Spend coins on a cosy cottage'
   text: 'Your next treat is always in view. Decorations have pictures, and new rooms unlock as you level up.'
+  video: true
+  short: 'Build a cosy cottage.'
+  line: 'Spend coins as you level up.'
 - file: 12-rewards-with-purses
   title: 'Real rewards for real coins'
   text: 'Add your own: a sweet treat, a pamper evening, pocket money. You choose the list and what is fair.'
+  video: true
+  short: 'Real rewards. Real coins.'
+  line: 'A pamper evening. Pocket money. Your list.'
 - file: 13-household-purses
   title: 'Everyone has a purse'
   text: 'Give chores to your kids and they earn coins of their own. Rewards for them come out of their purse.'
+  video: true
+  short: 'Every child has a purse.'
+  line: 'Jasmine, Oscar and Layla earn their own coins.'
 - file: 14-help
   title: 'Help is one tap away'
   text: 'A short guide, the getting-started checklist and answers to common questions.'
