@@ -4,7 +4,7 @@
 
 **The 30-second version:** open *Today*, tap *Start with 2 minutes*, then *Done*. Everything else on this page is optional.
 
-All screenshots are phone-sized, from a demo household. Watch the same tour as a short video: [`nest-quest-demo.webm`](nest-quest-demo.webm).
+All screenshots are phone-sized, from a demo household. Prefer video? Watch the 30-second highlights: [`nest-quest-demo.webm`](nest-quest-demo.webm).
 
 ## 1. Defeat chaos. Build calm.
 
@@ -107,5 +107,5 @@ With the dev server running and Chrome installed:
 bin/rails nest_quest:demo_user                         # prints EMAIL= and PASSWORD=
 EMAIL=... PASSWORD=... ruby script/demo/capture.rb      # screenshots -> docs/demo/screens
 ruby script/demo/readme.rb                              # this page, from captions.yml
-ruby script/demo/record.rb                              # the video, from the same captions
+ruby script/demo/record.rb                              # the short video, from the captions marked video: true
 ```

@@ -12,7 +12,7 @@ lines << "*Defeat chaos. Build calm.* Nest Quest turns the work of running a hom
 lines << ""
 lines << "**The 30-second version:** open *Today*, tap *Start with 2 minutes*, then *Done*. Everything else on this page is optional."
 lines << ""
-lines << "All screenshots are phone-sized, from a demo household. Watch the same tour as a short video: [`nest-quest-demo.webm`](nest-quest-demo.webm)."
+lines << "All screenshots are phone-sized, from a demo household. Prefer video? Watch the 30-second highlights: [`nest-quest-demo.webm`](nest-quest-demo.webm)."
 lines << ""
 captions.each_with_index do |c, i|
   lines << "## #{i + 1}. #{c['title']}"
@@ -39,7 +39,7 @@ lines << "```bash"
 lines << "bin/rails nest_quest:demo_user                         # prints EMAIL= and PASSWORD="
 lines << "EMAIL=... PASSWORD=... ruby script/demo/capture.rb      # screenshots -> docs/demo/screens"
 lines << "ruby script/demo/readme.rb                              # this page, from captions.yml"
-lines << "ruby script/demo/record.rb                              # the video, from the same captions"
+lines << "ruby script/demo/record.rb                              # the short video, from the captions marked video: true"
 lines << "```"
 lines << ""
 File.write(File.join(root, "README.md"), lines.join("\n"))
