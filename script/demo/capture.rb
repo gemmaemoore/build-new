@@ -49,10 +49,14 @@ begin
   d.find_element(css: "button[type=submit]").click
   wait.until { d.current_url.include?("/welcome") }
   go.("/welcome/rooms")
-  %w[Kitchen Bathroom Bedroom].each { |room| d.execute_script("const li=[...document.querySelectorAll('li')].find(l=>l.querySelector('strong')&&l.querySelector('strong').textContent==arguments[0]); li.querySelector('button').click()", room) }
-  sleep 0.5; shot.("02-choose-rooms")
+  %w[Kitchen Bathroom Bedroom Living].each { |room| d.execute_script("const li=[...document.querySelectorAll('li')].find(l=>l.querySelector('strong')&&l.querySelector('strong').textContent.startsWith(arguments[0])); li.querySelector('button').click()", room) }
+  click.("button", "More Bedroom rooms")
+  sleep 0.5
+  # Scroll so several rooms show at once, some included and some not.
+  d.execute_script("window.scrollTo(0, 372)"); shot.("02-choose-rooms")
   click.("button", "Next: choose chores"); wait.until { d.page_source.include?("Which chores") }
   d.execute_script("window.scrollTo(0, 260)"); shot.("03-choose-chores")
+  exit if ENV["ONLY"] == "setup" # just the first-run screens (no demo household needed)
 
   # --- everyday use, as the seeded demo household ----------------------------
   login.(ENV.fetch("EMAIL"), ENV.fetch("PASSWORD"))

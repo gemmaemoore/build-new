@@ -12,7 +12,7 @@ lines << "*Defeat chaos. Build calm.* Nest Quest turns the work of running a hom
 lines << ""
 lines << "**The 30-second version:** open *Today*, tap *Start with 2 minutes*, then *Done*. Everything else on this page is optional."
 lines << ""
-lines << "All screenshots are phone-sized, from a demo household. Prefer video? Watch the 30-second highlights: [`nest-quest-demo.webm`](nest-quest-demo.webm)."
+lines << "All screenshots are phone-sized, from a demo household. Prefer video? Watch the short highlights video: [`nest-quest-demo.webm`](nest-quest-demo.webm)."
 lines << ""
 captions.each_with_index do |c, i|
   lines << "## #{i + 1}. #{c['title']}"

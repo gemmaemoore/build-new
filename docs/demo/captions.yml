@@ -8,6 +8,9 @@
 - file: 02-choose-rooms
   title: 'Tell it which rooms you have'
   text: 'Keep the rooms you have and remove the ones you don''t. Select all rooms, or preload everything in one tap.'
+  video: true
+  short: 'Which rooms do you have?'
+  line: 'Keep yours. Drop the rest.'
 - file: 03-choose-chores
   title: 'Pick the chores you want'
   text: 'The usual housework is suggested for every room, with sensible frequencies. Tick a few, or select them all. Chosen chores are ready from today.'

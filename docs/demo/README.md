@@ -4,7 +4,7 @@
 
 **The 30-second version:** open *Today*, tap *Start with 2 minutes*, then *Done*. Everything else on this page is optional.
 
-All screenshots are phone-sized, from a demo household. Prefer video? Watch the 30-second highlights: [`nest-quest-demo.webm`](nest-quest-demo.webm).
+All screenshots are phone-sized, from a demo household. Prefer video? Watch the short highlights video: [`nest-quest-demo.webm`](nest-quest-demo.webm).
 
 ## 1. Defeat chaos. Build calm.
 
